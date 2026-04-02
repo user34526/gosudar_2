@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IX век: Рождение Руси</title>
+    <style>
+        :root { 
+            --gold: #f1c40f; 
+            --blood: #e74c3c; 
+            --dark-bg: #0a0a0a;
+            --text-main: #ecf0f1;
+        }
+
+        body { 
+            font-family: 'Segoe UI', sans-serif; 
+            background-color: var(--dark-bg); 
+            color: var(--text-main); 
+            margin: 0; 
+            padding: 0;
+            overflow: hidden; 
+        }
+
+        .slide { 
+            display: none;
+            height: 100vh; 
+            width: 100vw;
+            box-sizing: border-box; 
+            background: radial-gradient(circle at center, #2c3e50 0%, #000000 100%); 
+        }
+
+        .slide.active { 
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+        }
+
+        .slide.active.full-center { 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: center; 
+            align-items: center; 
+            text-align: center; 
+        }
+
+        .text-side { padding: 60px; z-index: 2; text-align: left; }
+
+        /* --- СТИЛЬ ДЛЯ РАМКИ КАРТИНОК --- */
+        .image-container {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px; /* Отступ от краев экрана */
+            box-sizing: border-box;
+        }
+
+        .image-side { 
+            width: 100%;
+            height: 100%;
+            background-size: cover; 
+            background-position: center;
+            border: 3px solid var(--gold); /* Золотая рамка */
+            border-radius: 20px; /* Скругление */
+            box-shadow: 0 0 30px rgba(241, 196, 15, 0.3); /* Свечение */
+        }
+
+        .reverse .text-side { order: 2; text-align: right; }
+        .reverse .image-container { order: 1; }
+
+        /* --- АНИМАЦИИ --- */
+        .active .text-side, 
+        .active.reverse .text-side, 
+        .active.full-center .text-side { 
+            animation: fadeBlurDown 1s ease-out forwards; 
+        }
+
+        .active .image-container { animation: slideFromRight 1s ease-out forwards; }
+        .active.reverse .image-container { animation: slideFromLeft 1s ease-out forwards; }
+
+        @keyframes fadeBlurDown {
+            from { opacity: 0; transform: translateY(-40px); filter: blur(5px); }
+            to { opacity: 1; transform: translateY(0); filter: blur(0); }
+        }
+
+        @keyframes slideFromLeft {
+            from { opacity: 0; transform: translateX(-150px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes slideFromRight {
+            from { opacity: 0; transform: translateX(150px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        h1 { color: var(--gold); font-size: 4.5em; margin: 0; text-transform: uppercase; }
+        h2 { color: var(--gold); font-size: 3em; border-bottom: 3px solid var(--gold); display: inline-block; padding-bottom: 10px; margin-bottom: 20px; }
+        p { font-size: 1.8em; line-height: 1.4; margin: 15px 0; }
+        .year { font-size: 4em; font-weight: bold; color: var(--blood); margin-bottom: 10px; display: block; }
+    </style>
+</head>
+<body>
+
+<div class="slide active full-center" style="position: relative;">
+    <div class="text-side">
+        <h1>IX ВЕК</h1>
+        <h2>Рождение Руси</h2>
+        <p>Начало великой истории</p>
+    </div>
+    
+    <div style="position: absolute; bottom: 40px; right: 60px; text-align: right;">
+        <p style="font-style: italic; color: #bdc3c7; margin: 0; font-size: 1.2em;">Группа: 220642</p>
+        <p style="font-style: italic; color: #bdc3c7; margin: 5px 0 0 0; font-size: 1.2em;">Тарасов К. Шилин В.</p>
+    </div>
+</div>
+
+<div class="slide">
+    <div class="text-side">
+        <h2>До прихода варягов</h2>
+        <p>Разрозненные племена славян живут в лесах.</p>
+        <p>Междоусобицы и внешнее давление заставляют искать выход из хаоса.</p>
+    </div>
+    <div class="image-container">
+        <div class="image-side" style="background-image: url('1.jpg');"></div>
+    </div>
+</div>
+
+<div class="slide reverse">
+    <div class="text-side">
+        <span class="year">862 год</span>
+        <h2>Призвание Рюрика</h2>
+        <p>«Земля наша велика и обильна, а порядка в ней нет».</p>
+        <p>Начало правления варяжских князей в Новгороде.</p>
+    </div>
+    <div class="image-container">
+        <div class="image-side" style="background-image: url('2.jpg');"></div>
+    </div>
+</div>
+
+<div class="slide">
+    <div class="text-side">
+        <h2>Из варяг в греки</h2>
+        <p>Главная торговая дорога Восточной Европы.</p>
+        <p>Путь, объединивший холодную Балтику и богатую Византию.</p>
+    </div>
+    <div class="image-container">
+        <div class="image-side" style="background-image: url('3.jpg');"></div>
+    </div>
+</div>
+
+<div class="slide reverse">
+    <div class="text-side">
+        <span class="year">879 год</span>
+        <h2>Вещий Олег</h2>
+        <p>После смерти Рюрика власть переходит к Олегу.</p>
+        <p>Он ставит цель — собрать все славянские центры под одной рукой.</p>
+    </div>
+    <div class="image-container">
+        <div class="image-side" style="background-image: url('4.jpg');"></div>
+    </div>
+</div>
+
+<div class="slide">
+    <div class="text-side">
+        <span class="year">882 год</span>
+        <h2>Киевская Русь</h2>
+        <p>Олег захватывает Киев и объединяет его с Новгородом.</p>
+        <p>«Киев — мать городов русских».</p>
+    </div>
+    <div class="image-container">
+        <div class="image-side" style="background-image: url('5.jpg');"></div>
+    </div>
+</div>
+
+<div class="slide reverse">
+    <div class="text-side">
+        <h2>Итоги IX века</h2>
+        <p>Создано единое государство с правящей династией.</p>
+        <p>Русь стала новой грозной силой на карте Европы.</p>
+    </div>
+    <div class="image-container">
+        <div class="image-side" style="background-image: url('6.jpg');"></div>
+    </div>
+</div>
+
+<<div class="slide">
+    <div class="text-side">
+        <h1>СПАСИБО ЗА ВНИМАНИЕ!</h1>
+        <p style="color: var(--gold); font-size: 2.2em; margin-top: 30px;">Будем рады вашим вопросам</p>
+    </div>
+    <div class="gif-side" style="display: flex; justify-content: center; align-items: center; height: 100vh;">
+        <img src="Hello Kitty Pink GIF.gif" alt="Мелман" style="max-width: 80%; border-radius: 15px; box-shadow: 0 0 30px rgba(241, 196, 15, 0.4);">
+    </div>
+</div>
+
+<script>
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+
+    function changeSlide(n) {
+        slides[currentSlide].classList.remove('active');
+        currentSlide = (currentSlide + n + slides.length) % slides.length;
+        slides[currentSlide].classList.add('active');
+        
+        const activeText = slides[currentSlide].querySelector('.text-side');
+        const activeImg = slides[currentSlide].querySelector('.image-container');
+        
+        if(activeText) {
+            activeText.style.animation = 'none';
+            activeText.offsetHeight; 
+            activeText.style.animation = null;
+        }
+        if(activeImg) {
+            activeImg.style.animation = 'none';
+            activeImg.offsetHeight; 
+            activeImg.style.animation = null;
+        }
+    }
+
+    document.addEventListener('keydown', function(event) {
+        if (event.key === "ArrowRight" || event.key === " ") {
+            changeSlide(1);
+        }
+        if (event.key === "ArrowLeft") {
+            changeSlide(-1);
+        }
+    });
+</script>
+</body>
+</html>
